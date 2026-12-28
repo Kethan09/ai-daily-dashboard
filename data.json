@@ -2,6 +2,12 @@
   "updated_at": "2026-12-28 12:12 UTC",
   "items": [
     {
+      "title": "The AI race to where?",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "source": "The Verge AI",
+      "published": "2026-12-28 07:00 UTC"
+    },
+    {
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
       "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
       "source": "TechCrunch AI",
@@ -114,12 +120,6 @@
       "link": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
       "source": "The Verge AI",
       "published": "2026-12-23 11:07 UTC"
-    },
-    {
-      "title": "Claude is refusing to do a ton of math now",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-      "source": "The Verge AI",
-      "published": "2026-12-23 10:13 UTC"
     }
   ]
 }
