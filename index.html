@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Daily Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #253147;
+      --text: #e8eef7;
+      --muted: #93a3bc;
+      --accent: #60a5fa;
+      --free-forever: #10b981;
+      --free-tier: #f59e0b;
+      --paid: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .updated-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .filter-group, .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-group { margin-bottom: 24px; }
+    button {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    button:hover { color: var(--text); border-color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      color: #08101d;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .section { margin-bottom: 36px; }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #3b4f73; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-title { font-size: 1.08rem; font-weight: 600; color: var(--text); }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-free-forever { background: rgba(16,185,129,0.15); color: var(--free-forever); border: 1px solid rgba(16,185,129,0.35); }
+    .badge-free-tier { background: rgba(245,158,11,0.15); color: var(--free-tier); border: 1px solid rgba(245,158,11,0.35); }
+    .badge-paid { background: rgba(236,72,153,0.15); color: var(--paid); border: 1px solid rgba(236,72,153,0.35); }
+    .meta { font-size: 0.88rem; color: var(--muted); }
+    .meta strong { color: var(--text); font-weight: 500; }
+    .link-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .link-btn:hover { background: var(--accent); color: #08101d; }
+    .news-list { display: grid; gap: 12px; }
+    .news-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .news-item a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .news-item a:hover { color: var(--accent); }
+    .news-meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .empty { color: var(--muted); font-size: 0.92rem; padding: 16px; background: var(--surface); border-radius: 10px; border: 1px dashed var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AI Daily Dashboard</h1>
+        <p class="subtitle">Curated AI tools with Free vs Paid filters &amp; daily auto-updated AI news</p>
+      </div>
+      <div class="updated-badge" id="lastUpdated">Last updated: Loading...</div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search tools, use cases, or news..." />
+      <div class="filter-group" id="pricingFilters">
+        <button class="active" data-pricing="All">All</button>
+        <button data-pricing="Free Forever">Free Forever</button>
+        <button data-pricing="Free Tier">Free Tier</button>
+        <button data-pricing="Paid">Paid</button>
+      </div>
+    </div>
+
+    <div class="tab-group" id="categoryTabs">
+      <button class="active" data-cat="All">All Categories</button>
+      <button data-cat="Coding & Agents">Coding &amp; Agents</button>
+      <button data-cat="Research, Search & Everyday">Research, Search &amp; Everyday</button>
+      <button data-cat="Voice, Image & Video">Voice, Image &amp; Video</button>
+      <button data-cat="Automation & Workflows">Automation &amp; Workflows</button>
+      <button data-cat="Local / Open-Source AI">Local / Open-Source AI</button>
+      <button data-cat="News">Today's Top AI News &amp; Launches</button>
+    </div>
+
+    <main id="dashboardContent"></main>
+  </div>
+
+  <script>
+    const TOOLS = [
+      { category: "Coding & Agents", name: "Claude", bestFor: "Deep reasoning, architecture & coding", freeUse: "Free web/app access with daily message limits", pricing: "Free Tier", url: "https://claude.ai" },
+      { category: "Coding & Agents", name: "Cursor", bestFor: "AI-native code editor & multi-file edits", freeUse: "Hobby tier with 2,000 completions & limited slow requests", pricing: "Free Tier", url: "https://cursor.com" },
+      { category: "Coding & Agents", name: "GitHub Copilot", bestFor: "In-IDE autocomplete & PR reviews", freeUse: "Free tier (2,000 completions + 50 chat messages/mo); free Pro for students", pricing: "Free Tier", url: "https://github.com/features/copilot" },
+      { category: "Coding & Agents", name: "OpenAI Codex / Canvas", bestFor: "Side-by-side coding & iterative editing", freeUse: "Canvas available on ChatGPT Free tier; Codex requires paid plan", pricing: "Paid", url: "https://openai.com/chatgpt" },
+      { category: "Coding & Agents", name: "Google AI Studio", bestFor: "Prototyping with Gemini API & long context", freeUse: "Generous free API tier & free web playground", pricing: "Free Tier", url: "https://aistudio.google.com" },
+
+      { category: "Research, Search & Everyday", name: "Gemini", bestFor: "Multimodal assistant & Google Workspace integration", freeUse: "Free web/mobile access to Gemini models", pricing: "Free Tier", url: "https://gemini.google.com" },
+      { category: "Research, Search & Everyday", name: "ChatGPT", bestFor: "General-purpose chat, writing & analysis", freeUse: "Free access with usage caps on flagship models", pricing: "Free Tier", url: "https://chatgpt.com" },
+      { category: "Research, Search & Everyday", name: "Perplexity", bestFor: "Cited real-time AI web search", freeUse: "Unlimited quick searches + limited Pro searches/day", pricing: "Free Tier", url: "https://www.perplexity.ai" },
+      { category: "Research, Search & Everyday", name: "NotebookLM", bestFor: "Source-grounded research & Audio Overviews", freeUse: "Free to use with Google account", pricing: "Free Forever", url: "https://notebooklm.google.com" },
+
+      { category: "Voice, Image & Video", name: "ElevenLabs", bestFor: "Lifelike text-to-speech & voice cloning", freeUse: "10,000 free characters/month", pricing: "Free Tier", url: "https://elevenlabs.io" },
+      { category: "Voice, Image & Video", name: "Leonardo AI", bestFor: "Game assets, concept art & image generation", freeUse: "150 daily fast tokens free", pricing: "Free Tier", url: "https://leonardo.ai" },
+      { category: "Voice, Image & Video", name: "Kling AI", bestFor: "High-motion AI video generation", freeUse: "Daily free credits (watermarked)", pricing: "Free Tier", url: "https://klingai.com" },
+      { category: "Voice, Image & Video", name: "DaVinci Resolve", bestFor: "Pro video editing & color grading", freeUse: "Full core editor free forever (Studio is paid)", pricing: "Free Forever", url: "https://www.blackmagicdesign.com/products/davinciresolve" },
+      { category: "Voice, Image & Video", name: "CapCut", bestFor: "Fast social video editing & auto-captions", freeUse: "Free editor with paid Pro effects/exports", pricing: "Free Tier", url: "https://www.capcut.com" },
+
+      { category: "Automation & Workflows", name: "n8n Self-Hosted", bestFor: "Visual AI agent & workflow automation", freeUse: "100% free & unlimited when self-hosted (Community Edition)", pricing: "Free Forever", url: "https://n8n.io" },
+      { category: "Automation & Workflows", name: "GitHub Actions", bestFor: "CI/CD, scheduled scripts & repo automation", freeUse: "Unlimited minutes for public repos; 2,000 min/mo for private", pricing: "Free Forever", url: "https://github.com/features/actions" },
+      { category: "Automation & Workflows", name: "Make", bestFor: "Visual no-code app integrations", freeUse: "1,000 ops/month free", pricing: "Free Tier", url: "https://www.make.com" },
+      { category: "Automation & Workflows", name: "Zapier", bestFor: "Quick SaaS-to-SaaS automations", freeUse: "100 tasks/month free (2-step Zaps)", pricing: "Free Tier", url: "https://zapier.com" },
+
+      { category: "Local / Open-Source AI", name: "Ollama", bestFor: "Running LLMs locally via CLI/API", freeUse: "Completely free & open source", pricing: "Free Forever", url: "https://ollama.com" },
+      { category: "Local / Open-Source AI", name: "Hugging Face", bestFor: "Open models, datasets & Spaces hosting", freeUse: "Free model downloads & CPU Spaces", pricing: "Free Forever", url: "https://huggingface.co" }
+    ];
+
+    const CATEGORIES = [
+      "Coding & Agents",
+      "Research, Search & Everyday",
+      "Voice, Image & Video",
+      "Automation & Workflows",
+      "Local / Open-Source AI"
+    ];
+
+    let state = { search: "", pricing: "All", category: "All", news: [] };
+
+    function badgeClass(pricing) {
+      if (pricing === "Free Forever") return "badge-free-forever";
+      if (pricing === "Free Tier") return "badge-free-tier";
+      return "badge-paid";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function render() {
+      const container = document.getElementById("dashboardContent");
+      const q = state.search.trim().toLowerCase();
+      let html = "";
+
+      if (state.category !== "News") {
+        const catsToShow = state.category === "All" ? CATEGORIES : [state.category];
+        catsToShow.forEach(cat => {
+          const items = TOOLS.filter(t => {
+            if (t.category !== cat) return false;
+            if (state.pricing !== "All" && t.pricing !== state.pricing) return false;
+            if (q && !(t.name + " " + t.bestFor + " " + t.freeUse + " " + t.category).toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if (items.length === 0 && state.category === "All") return;
+          html += `<section class="section"><h2 class="section-title">${escapeHtml(cat)}</h2>`;
+          if (items.length === 0) {
+            html += `<div class="empty">No tools match your current search/filter.</div>`;
+          } else {
+            html += `<div class="grid">` + items.map(t => `
+              <article class="card">
+                <div>
+                  <div class="card-header">
+                    <div class="card-title">${escapeHtml(t.name)}</div>
+                    <span class="badge ${badgeClass(t.pricing)}">${escapeHtml(t.pricing)}</span>
+                  </div>
+                  <p class="meta" style="margin-top:10px;"><strong>Best for:</strong> ${escapeHtml(t.bestFor)}</p>
+                  <p class="meta" style="margin-top:6px;"><strong>Free use:</strong> ${escapeHtml(t.freeUse)}</p>
+                </div>
+                <a class="link-btn" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer">Open Tool ↗</a>
+              </article>
+            `).join("") + `</div>`;
+          }
+          html += `</section>`;
+        });
+      }
+
+      if ((state.category === "All" || state.category === "News") && (state.pricing === "All" || state.category === "News")) {
+        const filteredNews = state.news.filter(n => !q || (n.title + " " + n.source).toLowerCase().includes(q));
+        html += `<section class="section"><h2 class="section-title">Today's Top AI News &amp; Launches</h2>`;
+        if (filteredNews.length === 0) {
+          html += `<div class="empty">No news items loaded yet. Run the GitHub Action or <code>python update_dashboard.py</code> to populate <code>data.json</code>.</div>`;
+        } else {
+          html += `<div class="news-list">` + filteredNews.map(n => `
+            <div class="news-item">
+              <div>
+                <a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
+                <div class="news-meta">${escapeHtml(n.source)} &bull; ${escapeHtml(n.published || "")}</div>
+              </div>
+              <a class="link-btn" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">Read ↗</a>
+            </div>
+          `).join("") + `</div>`;
+        }
+        html += `</section>`;
+      }
+
+      container.innerHTML = html || `<div class="empty">No matching results found.</div>`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById("pricingFilters").addEventListener("click", e => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#pricingFilters button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      state.pricing = e.target.dataset.pricing;
+      render();
+    });
+
+    document.getElementById("categoryTabs").addEventListener("click", e => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#categoryTabs button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      state.category = e.target.dataset.cat;
+      render();
+    });
+
+    fetch("data.json")
+      .then(r => { if (!r.ok) throw new Error("Not found"); return r.json(); })
+      .then(data => {
+        document.getElementById("lastUpdated").textContent = "Last updated: " + (data.updated_at || "Unknown");
+        state.news = Array.isArray(data.items) ? data.items : [];
+        render();
+      })
+      .catch(() => {
+        document.getElementById("lastUpdated").textContent = "Last updated: Waiting for first update";
+        render();
+      });
+  </script>
+</body>
+</html>
