@@ -1,6 +1,36 @@
 {
-  "updated_at": "2026-12-30 08:57 UTC",
+  "updated_at": "2026-12-31 08:55 UTC",
   "items": [
+    {
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "source": "TechCrunch AI",
+      "published": "2026-12-30 15:27 UTC"
+    },
+    {
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "source": "The Verge AI",
+      "published": "2026-12-30 09:28 UTC"
+    },
+    {
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "source": "The Verge AI",
+      "published": "2026-12-30 08:00 UTC"
+    },
+    {
+      "title": "The year AI hacked it all",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "source": "The Verge AI",
+      "published": "2026-12-30 07:00 UTC"
+    },
+    {
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "link": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "source": "The Verge AI",
+      "published": "2026-12-30 06:00 UTC"
+    },
     {
       "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
       "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
@@ -86,40 +116,10 @@
       "published": "2026-12-28 10:13 UTC"
     },
     {
-      "title": "I’m ready to hand my inbox over to AI",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
-      "source": "The Verge AI",
-      "published": "2026-12-28 08:00 UTC"
-    },
-    {
-      "title": "The year AI broke our faith in the written world",
-      "link": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
-      "source": "The Verge AI",
-      "published": "2026-12-28 07:30 UTC"
-    },
-    {
-      "title": "The AI race to where?",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
-      "source": "The Verge AI",
-      "published": "2026-12-28 07:00 UTC"
-    },
-    {
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
       "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
       "source": "TechCrunch AI",
       "published": "2026-12-27 22:15 UTC"
-    },
-    {
-      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-      "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "source": "TechCrunch AI",
-      "published": "2026-12-27 19:32 UTC"
-    },
-    {
-      "title": "Asia-Pacific ends 2026 on high cyber alert",
-      "link": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-      "source": "TechCrunch AI",
-      "published": "2026-12-27 17:00 UTC"
     }
   ]
 }
